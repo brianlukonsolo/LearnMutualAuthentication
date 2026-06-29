@@ -1,0 +1,50 @@
+services:
+  cert-generator:
+    build:
+      context: ./cert-generator
+    volumes:
+      - mtls-certs:/certs
+
+  service-b:
+    build:
+      context: ./services/service-b
+    environment:
+      NODE_ENV: production
+      PORT: 8443
+    volumes:
+      - mtls-certs:/certs:ro
+    depends_on:
+      cert-generator:
+        condition: service_completed_successfully
+    expose:
+      - "8443"
+
+  service-a:
+    build:
+      context: ./services/service-a
+    environment:
+      NODE_ENV: production
+      PORT: 8080
+      SERVICE_B_URL: https://service-b:8443
+    volumes:
+      - mtls-certs:/certs:ro
+    depends_on:
+      cert-generator:
+        condition: service_completed_successfully
+      service-b:
+        condition: service_started
+    ports:
+      - "8080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+    environment:
+      VITE_API_BASE: /api
+    depends_on:
+      - service-a
+    ports:
+      - "3000:3000"
+
+volumes:
+  mtls-certs:

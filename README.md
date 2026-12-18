@@ -1,3 +1,9 @@
+<p align="center"><img src="docs/site/logo.svg" width="90" alt="Mutual Authentication Lab project mark"></p>
+
+<p align="center">🌐 <strong><a href="https://brianlukonsolo.github.io/LearnMutualAuthentication/">Open the live project page →</a></strong></p>
+
+<p align="center"><img src="docs/site/preview.gif" width="800" alt="Recorded browser companion preview for Mutual Authentication Lab; no backend execution is implied"></p>
+
 # 🔐 Learn Mutual Authentication with Docker Compose
 
 Welcome! This project teaches **mutual authentication** from scratch and gives you a fully working local example.
@@ -294,3 +300,7 @@ You built a working mTLS flow where:
 - 🎨 the React UI demonstrates success and failure paths
 
 That is the core of mutual authentication between two systems.
+
+## 🌐 GitHub Pages
+
+The [live project page](https://brianlukonsolo.github.io/LearnMutualAuthentication/) publishes from **`main` → `/docs`**. Its browser companion is static; use the original application instructions for backend, model, database or compiler execution. Edit `docs/index.html` and `docs/site/` to update the site. The project logo and GIF above preview the browser page.
